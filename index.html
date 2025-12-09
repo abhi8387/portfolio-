@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Portfolio - Zala Abhijitsinh</title>
+    
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Dark Theme Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e27; /* Deep Indigo Background */
+            color: #e8eef8; /* Light Text */
+        }
+        
+        /* Anchor offset for sticky header */
+        section[id] {
+            scroll-margin-top: 5rem; 
+        }
+
+        /* Nav Link Styling for desktop (mimics active state in user image) */
+        .nav-link:hover {
+            color: #06b6d4; /* accent-teal */
+        }
+        .nav-link.active-link {
+            /* This is the gradient button style from the image */
+            background: linear-gradient(to right, #9333ea, #06b6d4); /* Gradient: purple to teal */
+            color: white;
+            box-shadow: 0 4px 10px rgba(147, 51, 234, 0.4);
+        }
+        /* Project Sub-Card Styling */
+        .sub-card {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #4c1d95; /* Purple 900 */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#0a0e27', 
+                        'dark-surface': '#1e1b4b', /* Deep indigo for card backgrounds */
+                        'accent-purple': '#9333ea',
+                        'accent-teal': '#06b6d4',
+                        'accent-gold': '#fbbf24',
+                        'text-light': '#e8eef8',
+                    }
+                }
+            }
+        }
+
+        // JavaScript for active link highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const options = {
+                // Adjusting rootMargin to make the highlighting more responsive as the section enters the top of the viewport
+                rootMargin: '-30% 0px -60% 0px', 
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                // Remove active state from all links first to prevent multiple highlights
+                navLinks.forEach(l => l.classList.remove('active-link'));
+                
+                // Find the highest section in the viewport (the one we are interested in)
+                let activeId = null;
+                entries.forEach(entry => {
+                    // Check if the section is intersecting and is near the top of the viewport
+                    if (entry.isIntersecting && entry.intersectionRatio > 0) {
+                        // We use the last intersecting item to usually get the top-most visible one.
+                        activeId = entry.target.getAttribute('id'); 
+                    }
+                });
+
+                // Apply active class to the corresponding link
+                if (activeId) {
+                    const link = document.querySelector(`.nav-link[href="#${activeId}"]`);
+                    if (link) {
+                        link.classList.add('active-link');
+                    }
+                } else if (window.scrollY === 0) {
+                    // Fallback to ensure 'Home' is active when at the very top
+                    const homeLink = document.querySelector('.nav-link[href="#cover-page"]');
+                    if (homeLink) homeLink.classList.add('active-link');
+                }
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+             // Initial check for Home link on load
+             const homeLinkInitial = document.querySelector('.nav-link[href="#cover-page"]');
+             if (homeLinkInitial) homeLinkInitial.classList.add('active-link');
+        });
+    </script>
+</head>
+<body class="text-text-light">
+
+    <!-- HORIZONTAL STICKY NAVIGATION BAR (NOW FOR ALL SCREEN SIZES) -->
+    <header class="bg-primary-dark shadow-2xl sticky top-0 z-20 p-4 border-b border-gray-700">
+        
+        <!-- FIX: Added flex-wrap and reduced space-x to prevent horizontal overflow on small screens -->
+        <nav class="flex justify-center items-center py-2 px-4 rounded-full bg-dark-surface/50 max-w-5xl mx-auto shadow-xl border border-gray-700 flex-wrap">
+            <ul class="flex justify-center flex-wrap space-x-2 text-lg font-medium w-full">
+                <!-- Links styled as rounded buttons -->
+                <li><a href="#cover-page" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Home</a></li>
+                <li><a href="#introduction" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">About</a></li>
+                <li><a href="#resume" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Resume</a></li>
+                <li><a href="#projects" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Projects</a></li>
+                <li><a href="#skills" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Skills</a></li>
+                <li><a href="#leadership" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Leadership</a></li>
+                <li><a href="#ethics" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Ethics</a></li>
+                <li><a href="#conclusion" class="nav-link px-3 py-1 rounded-full transition duration-300 block my-1">Self Assessment</a></li>
+        </nav>
+        
+        <!-- Removed the Mobile Menu Toggler/Drawer entirely -->
+    </header>
+
+
+    <!-- Main Content Area (Scrollable Page) -->
+    <main id="main-content" class="p-4 sm:p-10 lg:p-16 max-w-screen-2xl mx-auto">
+
+        <!-- 1. Cover Page (1 Mark) - Hero Section -->
+        <section id="cover-page" class="flex flex-col justify-center text-center p-8 sm:p-16 mb-12 border border-gray-700 rounded-3xl bg-dark-surface shadow-2xl">
+            
+            <section id="cover-page" class="flex flex-col justify-center text-center p-8 sm:p-16 mb-12 border border-gray-700 rounded-3xl bg-dark-surface shadow-2xl">
+            
+            <!-- Professional Photograph Placeholder - CORRECTED BLOCK -->
+            <div class="mx-auto w-40 h-40 bg-gray-700 rounded-full flex items-center justify-center overflow-hidden mb-6 shadow-xl border-4 border-accent-orange">
+                <!-- Image tag placed directly inside the container with object-cover for circular crop -->
+                <img 
+                    src="file:///C:/Users/pearl/OneDrive/Pictures/instasave.website_530354870_17892935460291569_2520385415648842884_n.jpg"
+                    alt="Zala Abhijitsinh Profile Photo" 
+                    class="object-cover w-full h-full"
+                >
+            </div>
+            
+            <h1 class="text-6xl sm:text-7xl font-extrabold text-white mb-3 tracking-wide">
+                Zala Abhijitsinh
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-light text-accent-rose mb-6">
+                Academic Portfolio
+            </h2>
+            
+            <div class="bg-gray-800/50 p-4 rounded-xl shadow-lg inline-block mx-auto max-w-lg">
+                <p class="text-lg italic text-text-light font-medium">
+                    Motivated by <span class="font-bold text-accent-orange">Security</span>, driven by <span class="font-bold text-accent-orange">Development</span>: Applying technical knowledge to solve dynamic problems.
+                </p>
+            </div>
+        
+        </section>
+
+        <hr class="my-12 border-gray-700">
+  
+        <!-- 3. Introduction and Learning Philosophy (2 Marks) -->
+        <section id="introduction" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Introduction and Learning Philosophy
+            </h2>
+            <div class="space-y-4 text-lg leading-relaxed text-gray-300">
+                <p><span class="font-bold text-text-light">My academic path is defined by a dual focus:</span> the rigorous application of Backend Development principles and the critical vigilance demanded by Cybersecurity. This approach ensures robust, scalable solutions that are inherently secure.</p>
+                <p>I believe true technical expertise moves beyond simple functionality to build systems that anticipate threats and maintain data integrity. This commitment to holistic problem-solving guides my intellectual framework.</p>
+                <p>My core philosophical drive is to be a <span class="font-bold text-accent-orange">detail-oriented problem-solver</span>. I utilize Critical Thinking and Communication as essential tools for debugging complex code and articulating security risks effectively.</p>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+        <!-- 4. Resume/CV (3 Marks) -->
+        <section id="resume" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Resume
+            </h2>
+
+            <h3 class="text-2xl font-bold mt-6 mb-3 text-accent-purple">Education</h3>
+            <div class="p-4 bg-dark-surface rounded-xl shadow-lg border border-gray-700">
+                <p class="text-xl font-bold text-text-light">Bachelor of Technology (B. Tech) in Computer Engineering</p>
+                <p class="text-gray-400">Pandit Deendayal Energy University | 2023 – Present</p>
+                <p class="text-lg font-bold text-accent-orange mt-2">Current CGPA: 8.81</p>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-3 text-accent-purple">Skills & Core Coursework</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-4 bg-dark-surface rounded-xl border border-gray-700 shadow-md">
+                    <p class="font-bold text-xl text-accent-teal flex items-center mb-2">&#9881; Technical Foundations</p>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1 text-sm">
+                        <li><span class="font-bold">Programming:</span> Python, C, Java, SQL</li>
+                        <li><span class="font-bold">Databases & OS:</span> MySQL, Linux</li>
+                        <li><span class="font-bold">Domains:</span> Web Security, Network Security</li>
+                    </ul>
+                </div>
+                <div class="p-4 bg-dark-surface rounded-xl border border-gray-700 shadow-md">
+                    <p class="font-bold text-xl text-accent-teal flex items-center mb-2">&#10003; Learning & Focus</p>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1 text-sm">
+                        <li><span class="font-bold">Network Security Tools:</span> <span class="font-bold">Nmap, Wireshark</span></li>
+                        <li><span class="font-bold">Backend Focus:</span> <span class="font-bold">Spring Boot</span> (For robust microservices)</li>
+                        <li><span class="font-bold">Frontend Focus:</span> <span class="font-bold">React</span> (For modern, dynamic UIs)</li>
+                        <li><span class="font-bold">Soft Skills:</span> Communication, Critical Thinking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-3 text-accent-purple">Internships & Volunteering</h3>
+            <div class="border-l-4 border-accent-teal pl-4 py-2 bg-dark-surface rounded-r-xl shadow-md">
+                <p class="text-xl font-bold text-text-light">Civic & Social Service Internship</p>
+                <p class="text-gray-400">Parevada Group NGO, Ahmedabad | May–June 2024</p>
+                <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1 mt-2">
+                    <li>Volunteered at a Thalassernia hospital and blood donation camp.</li>
+                    <li>Assisted in injured bird recovery and tree-planting drives.</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+       
+        <!-- 5. Interdisciplinary Projects and Research (4 Marks) -->
+        <section id="projects" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Interdisciplinary Projects and Research
+            </h2>
+            <p class="text-lg italic mb-6 text-gray-400">Showcasing the synthesis of full-stack development, database architecture, and user-centric design.</p>
+
+            <!-- Project 1: Hospital Management System -->
+            <div class="mb-10 p-6 bg-dark-surface border border-gray-700 rounded-xl shadow-xl hover:border-accent-teal transition duration-300">
+                <h3 class="text-3xl font-bold mb-4 text-accent-purple">Hospital Management System <span class="text-lg font-normal text-gray-400">(Software + Database Management)</span></h3>
+                
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Objective</h4>
+                        <p class="text-gray-300">Design and implement a system to streamline administrative tasks and patient record keeping, ensuring <span class="font-bold">robust data integrity</span> and transactional efficiency.</p>
+                    </div>
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Methodology</h4>
+                        <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1">
+                            <li>Structured a <span class="font-bold">MySQL</span> database (14 interrelated tables).</li>
+                            <li>Applied <span class="font-bold">transactional control</span> for concurrency.</li>
+                        </ul>
+                    </div>
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Outcome</h4>
+                        <p class="text-gray-300">Successfully modeled complex relationships (patient history, staff, inventory), demonstrating expertise in database design.</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-accent-teal font-semibold"><span class="font-bold">Artifact:</span><a href="https://docs.google.com/document/d/18tWJl1aIIEiWBetzwrX3haa4tp2mvLnD/edit?usp=drive_link&ouid=100593397929238278275&rtpof=true&sd=true">Project Report</a></p>
+                <div class="sub-card mt-4 bg-purple-900/20 border-l-4 border-purple-500">
+                    <h4 class="font-bold text-base text-purple-400 mb-1">Challenges & Solutions</h4>
+                    <p class="text-gray-300 text-sm">Challenge: Ensuring atomicity. Solution: Implemented <span class="font-bold">optimized SQL transactional control</span>.</p>
+                </div>
+            </div>
+
+            <!-- Project 2: TravelCircle - Travel Companion Finder -->
+            <div class="p-6 bg-dark-surface border border-gray-700 rounded-xl shadow-xl hover:border-accent-teal transition duration-300">
+                <h3 class="text-3xl font-bold mb-4 text-accent-purple">TravelCircle: Companion Finder Website <span class="text-lg font-normal text-gray-400">(Full-Stack Development + UX/Communication)</span></h3>
+                
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Objective</h4>
+                        <p class="text-gray-300">Create a dynamic web platform that connects travelers based on shared itineraries and interests, incorporating direct communication tools.</p>
+                    </div>
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Methodology</h4>
+                        <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1">
+                            <li>Frontend: Simple <span class="font-bold">HTML, CSS, and JS</span> for responsive design.</li>
+                            <li>Backend: <span class="font-bold">JSP (JavaServer Pages)</span> for server-side processing and database interaction.</li>
+                            <li>Features: Companion matching, in-app messaging, user profiling.</li>
+                        </ul>
+                    </div>
+                    <div class="sub-card bg-gray-800 border-l-4 border-accent-teal">
+                        <h4 class="font-bold text-base text-accent-teal mb-1">Outcome</h4>
+                        <p class="text-gray-300">Successfully deployed a functional, multi-user platform, demonstrating competence in the full lifecycle of a web application.</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-accent-teal font-semibold"><span class="font-bold">Artifact:</span> <a href="https://github.com/hardyJ01/TravelCompanionFinder">Repository Link</a></p>
+                <div class="sub-card mt-4 bg-purple-900/20 border-l-4 border-purple-500">
+                    <h4 class="font-bold text-base text-purple-400 mb-1">Challenges & Solutions</h4>
+                     <p class="text-gray-300 text-sm">Challenge: Implementing a secure, private messaging gate to ensure one-to-one communication is only available between mutually connected (accepted) users.</p>
+                    <p class="text-gray-300 text-sm mt-1">Solution: Enforced <span class="font-bold">database-level access control checks (ACL)</span> on the chat service layer, verifying before permitting message exchange.</p>
+                </div>
+        </section>
+
+        <!-- 6. Advanced Skill Development and Mastery (3 Marks) -->
+        <section id="skills" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Advanced Skill Development and Mastery
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <!-- Skill 1: Network Security Tools -->
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700 shadow-md hover:border-green-500 transition duration-300">
+                    <h3 class="text-2xl font-bold mb-2 text-green-500">Mastery of Network Security Tools</h3>
+                    <p class="text-sm italic mb-3 text-gray-400">(Technical Proficiency - Cybersecurity)</p>
+                    <p class="text-gray-300">Proficiency in reconnaissance and packet analysis. I use <span class="font-bold">Nmap</span> for port scanning and <span class="font-bold">Wireshark</span> for deep packet inspection, crucial for security auditing.</p>
+                </div>
+
+                <!-- Skill 2: Enterprise Backend Development (Spring Boot) -->
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700 shadow-md hover:border-yellow-500 transition duration-300">
+                    <h3 class="text-2xl font-bold mb-2 text-yellow-500">Learning: Spring Boot Framework</h3>
+                    <p class="text-sm italic mb-3 text-gray-400">(Technical Proficiency - Backend)</p>
+                    <p class="text-gray-300">Actively learning <span class="font-bold">Spring Boot</span> to build robust, production-grade microservices and REST APIs using Java. Focus is on dependency injection and scalable architecture.</p>
+                </div>
+
+                <!-- Skill 3: Modern Frontend Development (React) -->
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700 shadow-md hover:border-accent-teal transition duration-300">
+                    <h3 class="text-2xl font-bold mb-2 text-accent-teal">Learning: React for Dynamic UIs</h3>
+                    <p class="text-sm italic mb-3 text-gray-400">(Creative Competency - Frontend)</p>
+                    <p class="text-gray-300">Developing competency in modern web design using <span class="font-bold">React</span>. Focusing on component-based architecture and state management for interactive user interfaces.</p>
+                </div>
+
+                <!-- Skill 4: Core Soft Skills -->
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700 shadow-md hover:border-accent-purple transition duration-300">
+                    <h3 class="text-2xl font-bold mb-2 text-accent-purple">Communication & Critical Thinking</h3>
+                    <p class="text-sm italic mb-3 text-gray-400">(Soft Skill)</p>
+                    <p class="text-gray-300">These skills are utilized daily to debug complex algorithms and clearly articulate technical findings, whether in coursework or project requirements.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+        <!-- 7. Collaborative and Leadership Experiences (2 Marks) -->
+        <section id="leadership" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Collaborative and Leadership Experiences
+            </h2>
+            
+            <!-- Experience 1: NGO Volunteering -->
+            <div class="mb-8 p-6 bg-dark-surface border-l-4 border-accent-purple rounded-r-xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-3 text-accent-purple">Civic Service and Team Volunteering</h3>
+                
+                <h4 class="font-bold text-xl mb-1 text-text-light">Roles and Contributions:</h4>
+                <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1">
+                    <li>Volunteered in the Civic & Social Service Internship at Parevada Group NGO (May–June 2024).</li>
+                    <li>Provided direct, empathetic assistance at blood donation camps and Thalassernia hospital.</li>
+                    <li>Collaborated with diverse teams for environmental restoration (tree-planting/bird recovery).</li>
+                </ul>
+
+                <h4 class="font-bold text-xl mt-4 mb-1 text-text-light">Team Dynamics and Key Takeaways:</h4>
+                <p class="text-gray-300">Successfully collaborated with diverse volunteers and medical staff, requiring flexibility and strong communication to coordinate tasks efficiently under time constraints.</p>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+        <!-- 8. Global Awareness and Ethical Considerations (2 Marks) -->
+        <section id="ethics" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Global Awareness and Ethical Considerations
+            </h2>
+            <p class="text-lg italic mb-6 text-gray-400">My focus on Cybersecurity means every technical decision is evaluated through the lens of user trust and data sovereignty.</p>
+
+            <div class="mb-8 p-6 bg-dark-surface border border-gray-700 rounded-xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-3 text-accent-purple">Case Study: Privacy in the TravelCircle Companion Matcher</h3>
+                
+                <p class="text-lg font-medium text-gray-300 mb-4">When developing the <span class="font-bold">TravelCircle</span> platform, the core ethical challenge was balancing accurate companion matching (which requires user data) with the user's fundamental right to privacy.</p>
+
+                <h4 class="text-xl font-bold mt-4 mb-2 text-accent-teal">Analysis of Ethical Implications</h4>
+                <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                    <li><span class="font-bold">Data Minimization:</span> We ensured only data absolutely essential for the companion matching algorithm was collected.</li>
+                    <li><span class="font-bold">Purpose Limitation:</span> User data was strictly limited to the matching function and could not be leveraged for unauthorized purposes.</li>
+                    <li><span class="font-bold">Consent:</span> Users were required to give explicit, granular consent for how their profile information would be shared.</li>
+                </ul>
+
+                <h4 class="text-xl font-bold mt-4 mb-2 text-accent-teal">Personal Reflections on Responsibility and Impact</h4>
+                <ul class="list-disc ml-6 space-y-2 text-gray-300">
+                    <li>My responsibility is to treat user data as a <span class="font-bold">sacred trust</span>. This led me to implement <span class="font-bold">encryption-in-transit (HTTPS)</span> and data hashing for passwords from the outset.</li>
+                    <li>Ethical considerations directly informed the <span class="font-bold">access control logic (ACL)</span> for private messaging, ensuring that unauthorized users could not bypass the system to view communications.</li>
+                    <li>This commitment ensures that the application, even built on simple technology (JSP), meets modern global standards for data protection and user safety.</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+        <!-- 9. Future Aspirations and Professional Development (2 Marks) -->
+        <section id="aspirations" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Future Aspirations and Professional Development
+            </h2>
+            <p class="text-lg mb-6 text-gray-300">My immediate career goal is an entry-level position applying my combined skills in <span class="font-bold">Backend Development</span> or <span class="font-bold">Network Security</span>, aspiring to become a Full-Stack Developer or Security Analyst.</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700">
+                    <h3 class="text-2xl font-bold mb-3 text-accent-purple">Areas for Further Study:</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-gray-300">
+                        <li>Advanced mastery of the <span class="font-bold">Spring Boot</span> ecosystem, including Spring Security.</li>
+                        <li>Deepening practical skills in vulnerability assessment and penetration testing frameworks.</li>
+                    </ul>
+                </div>
+                <div class="p-6 bg-dark-surface rounded-xl border border-gray-700">
+                    <h3 class="text-2xl font-bold mb-3 text-accent-purple">Strategies for Continuous Improvement:</h3>
+                    <ol class="list-decimal list-inside ml-4 space-y-2 text-gray-300">
+                        <li><span class="font-bold">Project-Based Learning:</span> Complete a full-stack personal project using <span class="font-bold">Spring Boot + React</span>.</li>
+                        <li><span class="font-bold">Certification:</span> Work toward industry-recognized certifications in Cybersecurity (e.g., CompTIA Security+).</li>
+                        <li><span class="font-bold">Academic Excellence:</span> Maintain high CGPA and excel in core engineering coursework.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-700">
+
+        <!-- 10. Conclusion and Self-Assessment (1 Mark) -->
+        <section id="conclusion" class="mb-12">
+            <h2 class="text-4xl font-extrabold mb-6 text-accent-teal border-b-4 border-accent-purple/50 pb-2">
+                Conclusion and Self-Assessment
+            </h2>
+
+            <h3 class="text-2xl font-bold mb-3 text-accent-purple">Summary of Achievements and Lessons Learned</h3>
+            <p class="text-lg leading-relaxed mb-6 text-gray-300">My academic career demonstrates strong foundational skills in programming, database design, and statistics. The most critical lesson learned is that <span class="font-bold">theoretical mastery must be paired with practical tooling</span>, driving my current focus on Nmap, Wireshark, Spring Boot, and React.</p>
+
+            <h3 class="text-2xl font-bold mb-3 text-accent-purple">SWOT Analysis</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700 bg-dark-surface rounded-xl shadow-md border border-gray-700">
+                    <tbody class="divide-y divide-gray-700">
+                        <tr class="hover:bg-gray-800">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-bold text-green-500 w-1/4">Strengths (S)</td>
+                            <td class="px-6 py-4 text-base text-gray-300">Excellent academic record (<span class="font-bold">9.63 CGPA</span>), Dual focus in <span class="font-bold">Cybersecurity/Backend</span>, Proficiency in core languages (Java, Python).</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-bold text-red-500 w-1/4">Weaknesses (W)</td>
+                            <td class="px-6 py-4 text-base text-gray-300">Limited professional internship experience, Still learning <span class="font-bold">Spring Boot/React</span> (not yet mastered).</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-bold text-accent-teal w-1/4">Opportunities (O)</td>
+                            <td class="px-6 py-4 text-base text-gray-300">High demand for security-aware developers, Strong project foundation for advanced learning.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800">
+                            <td class="px-6 py-4 whitespace-nowrap text-lg font-bold text-yellow-500 w-1/4">Threats (T)</td>
+                            <td class="px-6 py-4 text-base text-gray-300">Rapid evolution of security protocols and development frameworks.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="mt-20 border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+            <p> Zala Abhijitsinh | <a href="https://www.linkedin.com/in/abhijitsinh-zala-169971277/">LinkedIn</a></p>
+            <p class="mt-1">Built with HTML & Tailwind CSS</p>
+        </footer>
+    </main>
+
+</body>
+</html>
